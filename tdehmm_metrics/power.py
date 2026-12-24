@@ -10,7 +10,8 @@ def envelope_power(X, fs, band):
     """Squared Hilbert envelope (time x channels) of X (time x channels, the preprocessed TDE-HMM input).
 
     band: a name in BANDS (2nd-order Butterworth band-pass, zero phase with sosfiltfilt), a (low, high) tuple,
-    or 'broad' for the unfiltered 1-45 Hz input. 13-45 Hz in the paper is ('beta' + 'gamma') envelope power.
+    or 'broad' for the unfiltered 1-45 Hz input. The 13-45 Hz maps in the paper (Fig. 2a, Supplementary Fig. 4a) use
+    band=(13, 45), a direct 13-45 Hz band-pass with the same filter, not the sum of beta and gamma power.
     """
     if band == 'broad':
         z = signal.hilbert(X, axis=0)
