@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.so
+*.dylib
+.DS_Store
+._*
+*.mat
+*.set
+*.fdt
+*.edf
+data/
